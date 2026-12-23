@@ -1,427 +1,592 @@
-# Ex.No.8 – Reproducing an Image Using Prompts for Image Generation
+# Ex.No.7 – Development of a Prompt-Based Application for Personal Needs Using Large Language Models
 
 ## Date: 11/12/2026
-## Name : Karthiga sri G
+## Name : karthiga sri G
 ## Register No.: 212225040175
 
-## Aim:
+# Aim:
 
-To demonstrate the ability of text-to-image generation tools to reproduce existing images by crafting precise and detailed prompts. The experiment aims to identify the key visual elements of reference images and generate images that closely resemble the originals through prompt refinement and iteration.
-
----
+To develop a prompt-based application using ChatGPT that assists users in organizing academic and personal activities, demonstrates the progression from basic to advanced prompt design, and uses large language models for practical problem-solving.
 
 # AI Tools Required:
 
-* ChatGPT / DALL·E
+* ChatGPT
 * Google Gemini
-* Midjourney
-* Stable Diffusion
+* Claude
+
+# Explanation:
+
+Prompt-based applications use Large Language Models (LLMs) to understand natural-language instructions and generate useful responses based on user requirements.
+
+In this experiment, a **Student Study Planner and Productivity Assistant** is developed. The application helps a student organize subjects, create study schedules, prioritize assignments, generate revision plans, suggest study breaks, and answer academic productivity-related queries.
+
+The application demonstrates how a simple prompt can gradually be enhanced with user context, constraints, priorities, and output-format requirements to produce more useful responses.
+
+# Selected Application:
+
+## AI-Based Student Study Planner
+
+The assistant is designed to help students with:
+
+* Daily study planning
+* Assignment prioritization
+* Examination preparation
+* Break scheduling
+* Productivity suggestions
+* Personalized study recommendations
+* General academic queries
+
+# PROMPT DESIGN AND EXECUTION
+
+## Stage 1: Basic Prompt
+
+### Prompt:
+
+**"Act as a student productivity assistant. Create a simple study plan for today containing study sessions, breaks, and revision time."**
+
+### Example LLM Response:
+
+**Today's Study Plan**
+
+| Time                | Activity                  |
+| ------------------- | ------------------------- |
+| 9:00 AM – 10:00 AM  | Study Mathematics         |
+| 10:00 AM – 10:15 AM | Short Break               |
+| 10:15 AM – 11:15 AM | Study Programming         |
+| 11:15 AM – 11:30 AM | Break                     |
+| 11:30 AM – 12:00 PM | Revise Important Concepts |
+
+This basic prompt gives a general study timetable without considering personal priorities.
 
 ---
 
-# Introduction:
+# Stage 2: Context-Based Prompt
 
-Text-to-image generation is an Artificial Intelligence technique that creates images from natural-language prompts. The generated output depends on the details provided in the prompt, such as the subject, colors, composition, lighting, perspective, texture, environment, and artistic style.
+### Prompt:
 
-In this experiment, two reference images are selected for reproduction. Each image is carefully analyzed to identify its major visual characteristics. A basic prompt is created first, followed by refined and detailed prompts. The final prompt is then used with an image-generation tool to create a similar image. The original and generated images are finally compared to identify similarities and differences.
+**"Act as my personal study planner. I need to study Python programming, Digital Electronics, and Cloud Computing today. I have 4 hours available. Give higher priority to Python programming and include short breaks between sessions."**
+
+### Example LLM Response:
+
+| Duration | Task                | Priority |
+| -------- | ------------------- | -------- |
+| 90 min   | Python Programming  | High     |
+| 10 min   | Break               | -        |
+| 60 min   | Digital Electronics | Medium   |
+| 10 min   | Break               | -        |
+| 50 min   | Cloud Computing     | Medium   |
+| 20 min   | Python Revision     | High     |
+
+### Observation:
+
+Adding subjects, available time, and priority information produced a more personalized and practical plan.
+
+---
+
+# Stage 3: Advanced Prompt
+
+### Prompt:
+
+**"Act as an intelligent academic productivity assistant. I have four hours available today. My tasks are Python coding practice, Digital Electronics revision, Cloud Computing notes, and assignment completion. Python coding and the assignment are high priority. Create an optimized timetable using focused study sessions of 45–60 minutes, include short breaks, place difficult tasks earlier, and provide one productivity suggestion at the end."**
+
+### Example LLM Response:
+
+| Time Block  | Activity                     | Priority |
+| ----------- | ---------------------------- | -------- |
+| 0–60 min    | Python Coding Practice       | High     |
+| 60–70 min   | Break                        | -        |
+| 70–125 min  | Assignment Completion        | High     |
+| 125–135 min | Break                        | -        |
+| 135–180 min | Digital Electronics Revision | Medium   |
+| 180–190 min | Break                        | -        |
+| 190–230 min | Cloud Computing Notes        | Medium   |
+| 230–240 min | Quick Review                 | High     |
+
+**Productivity Tip:**
+Keep the phone away during high-priority sessions and complete one task before switching to another.
+
+### Observation:
+
+The advanced prompt produced a more structured response because it included:
+
+* User role
+* Available time
+* Subject priorities
+* Session duration
+* Difficulty preference
+* Output expectations
 
 ---
 
 # Procedure:
 
-### 1. Analyze the Given Image
+1. Identify the personal problem to be solved using an LLM.
+2. Select academic planning as the application area.
+3. Define the main assistant features.
+4. Create simple prompts for basic study planning.
+5. Refine prompts by adding subjects, priorities, deadlines, and available study time.
+6. Generate responses using ChatGPT or other LLM tools.
+7. Develop a simple web-based interface to simulate interaction with the assistant.
+8. Allow the user to enter tasks and priorities.
+9. Generate a study plan based on the entered information.
+10. Modify future recommendations according to user preferences.
+11. Analyze how prompt refinement improves output quality.
+
+# PROGRAM:
+
+The following program demonstrates a simple browser-based Student Study Planner. It accepts study tasks, assigns priorities, and generates a structured schedule.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Student Study Planner</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #243b67;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+input {
+    flex: 1;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #315efb;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2449cf;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 6px 0;
+    background: #f6f7fa;
+    border-radius: 6px;
+}
+
+.high {
+    border-left: 5px solid #e74c3c;
+}
+
+.medium {
+    border-left: 5px solid #f39c12;
+}
+
+.low {
+    border-left: 5px solid #2ecc71;
+}
 
-Examine each reference image carefully and identify:
+.plan {
+    margin-top: 25px;
+}
 
-* Objects and subjects
-* Dominant colors
-* Textures
-* Lighting conditions
-* Background and foreground
-* Composition
-* Perspective
-* Artistic style
-* Mood and atmosphere
+.plan-item {
+    background: #eef3ff;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
 
-### 2. Create the Basic Prompt
+.tip {
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff8df;
+    border-radius: 6px;
+}
+</style>
+</head>
 
-Write a simple description containing the main subject and environment of the image.
+<body>
 
-### 3. Refine the Prompt
+<div class="container">
 
-Add more information about:
+<h1>AI Student Study Planner</h1>
 
-* Object positions
-* Colors
-* Lighting
-* Background
-* Perspective
-* Composition
-* Mood
+<p class="description">
+Add your subjects or academic tasks and generate a personalized study plan.
+</p>
 
-### 4. Identify the Style
+<div class="input-row">
 
-Determine whether the image is realistic photography, digital artwork, vector illustration, painting, cartoon, cinematic artwork, or another style.
+<input
+type="text"
+id="taskInput"
+placeholder="Enter task, e.g. Python coding practice">
 
-### 5. Create the Final Detailed Prompt
+<select id="priority">
 
-Combine all important visual characteristics into a single detailed prompt.
+<option value="high">High Priority</option>
+<option value="medium">Medium Priority</option>
+<option value="low">Low Priority</option>
 
-### 6. Generate the Image
+</select>
 
-Enter the final prompt into a text-to-image generation tool such as DALL·E, Gemini, Midjourney, or Stable Diffusion.
+<button onclick="addTask()">Add Task</button>
 
-### 7. Compare the Images
+</div>
 
-Compare the original and generated images based on:
+<h3>My Tasks</h3>
 
-* Subject
-* Composition
-* Colors
-* Lighting
-* Perspective
-* Background
-* Style
-* Overall similarity
+<div id="taskList"></div>
 
-### 8. Refine if Required
+<div style="margin-top:20px;">
 
-If important elements are missing or incorrect, modify the prompt and generate another version.
+<label>
+Available Study Time:
+</label>
 
----
+<select id="hours">
 
-# IMAGE 1 – LANDSCAPE SCENE
+<option value="2">2 Hours</option>
+<option value="3">3 Hours</option>
+<option value="4" selected>4 Hours</option>
+<option value="5">5 Hours</option>
+<option value="6">6 Hours</option>
 
-<img width="800" height="664" alt="image" src="https://github.com/user-attachments/assets/9421198d-8c06-4229-8749-cd5d9ac77622" />
+</select>
 
+<button onclick="generatePlan()">
+Generate Study Plan
+</button>
 
----
+</div>
 
-## 2. Image Analysis
+<div class="plan">
 
-| **Feature**                | **Observation**                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Subject**                | A rural dirt path alongside a calm river leading toward a setting sun over mountains                             |
-| **Background**             | Layered blue mountain ridge with a glowing sun disc dipping behind the peak                                      |
-| **Foreground / Midground** | Dual dirt tire tracks cutting through lush green grass on the right; calm river and dense green hill on the left |
-| **Dominant Colors**        | Vibrant grass green, deep magenta/purple sky, golden orange/yellow horizon, and soft indigo-blue mountains       |
-| **Lighting**               | Strong golden-hour backlighting with a direct bright sunset glow on the horizon                                  |
-| **Texture**                | Gritty dirt road, lush green foliage, smooth water reflection, and atmospheric haze                              |
-| **Composition**            | Strong diagonal leading lines created by the dirt track curving toward the low horizon                           |
-| **Perspective**            | Wide-angle, eye-level countryside landscape shot                                                                 |
-| **Mood**                   | Peaceful, idyllic, serene, and vibrant                                                                           |
-| **Style**                  | Saturated, high-contrast realistic landscape photography                                                         |
+<h3>Generated Study Plan</h3>
 
----
+<div id="studyPlan">
+Add tasks and click "Generate Study Plan".
+</div>
 
-## 3. Basic Prompt
+</div>
 
-### Prompt 1:
+<div class="tip" id="tip">
+Productivity Tip: Complete high-priority activities when your concentration level is highest.
+</div>
 
-> "A countryside dirt road next to a river with mountains during sunset."
+</div>
 
-### Observation:
+<script>
 
-The basic prompt identifies the main elements of the reference image but does not specify the placement of the road and river, the color transition in the sky, the position of the sun, or the detailed landscape composition.
+let tasks = [];
 
----
+function addTask() {
 
-## 4. Refined Prompt
+    const taskInput =
+        document.getElementById("taskInput");
 
-### Prompt 2:
+    const priority =
+        document.getElementById("priority").value;
 
-> "A dirt road leading through green grass on the right, a calm river on the left, and a bright sun setting behind blue mountains under a dramatic orange and purple sky."
+    const text =
+        taskInput.value.trim();
 
-### Observation:
+    if (text === "") {
+        alert("Please enter a study task.");
+        return;
+    }
 
-The refined prompt establishes the spatial arrangement of the main elements. It also introduces the sunset colors and mountain background, making the generated image more visually similar to the reference.
+    tasks.push({
+        task: text,
+        priority: priority
+    });
 
----
+    taskInput.value = "";
 
-## 5. Final Detailed Prompt
+    displayTasks();
+}
 
-### Prompt 3:
+function displayTasks() {
 
-> "A realistic wide-angle landscape photograph of a tranquil rural scene at sunset. In the foreground, a two-lane dirt tire track curves through vibrant green grass on the right side of the frame, creating strong leading lines toward the horizon. On the left, a calm river reflects the warm sky next to a steep, dense green forested hill. In the far distance, a setting sun disc sits right on top of soft blue rolling mountain ridges. The sky transitions from deep purple and magenta at the top into a glowing golden-orange sunset at the horizon. Soft natural lighting, rich color saturation, clear details on the dirt path and grass blades, photorealistic depth."
+    const taskList =
+        document.getElementById("taskList");
 
----
+    taskList.innerHTML = "";
 
-## 6. Generated Image
+    tasks.forEach((item, index) => {
 
-<img width="1024" height="572" alt="image" src="https://github.com/user-attachments/assets/2a5abc3a-b7cb-4dc5-9bf8-0d7b5cc66390" />
+        const taskDiv =
+            document.createElement("div");
 
----
+        taskDiv.className =
+            "task " + item.priority;
 
-## 7. Comparison of Image 1
+        taskDiv.innerHTML = `
+            <span>${item.task}</span>
 
-| **Parameter**  | **Original Image**                | **Generated Image**             |
-| -------------- | --------------------------------- | ------------------------------- |
-| Main Subject   | Dirt road, river and mountains    | Dirt road, river and mountains  |
-| Road Position  | Right side                        | Similar right-side placement    |
-| River Position | Left side                         | Similar left-side placement     |
-| Mountain Range | Layered blue mountains            | Blue mountain range             |
-| Sun Position   | Near mountain ridge               | Near horizon/mountain ridge     |
-| Sky            | Purple, magenta and golden-orange | Similar sunset color transition |
-| Vegetation     | Dense green grass and hill        | Green grass and vegetation      |
-| Lighting       | Strong golden-hour glow           | Warm sunset lighting            |
-| Perspective    | Wide-angle                        | Wide-angle                      |
-| Style          | Realistic photography             | Photorealistic generation       |
+            <span>
+            ${item.priority.toUpperCase()}
+            <button onclick="removeTask(${index})">
+            Remove
+            </button>
+            </span>
+        `;
 
-### Similarities:
+        taskList.appendChild(taskDiv);
+    });
+}
 
-* The main landscape elements are reproduced.
-* The dirt road forms a similar leading-line composition.
-* The river is positioned on the left side.
-* Green grass and vegetation are present on the right.
-* The mountain range appears in the background.
-* The setting sun is positioned near the mountain ridge.
-* The purple, magenta, and orange sunset colors are maintained.
+function removeTask(index) {
 
-### Differences Observed:
+    tasks.splice(index, 1);
 
-* The exact shapes of the mountains may differ.
-* The size and position of the sun may vary slightly.
-* Grass and foliage details may not be identical.
-* The water reflection may differ from the original.
-* The curvature and texture of the dirt road may vary.
+    displayTasks();
+}
 
-### Prompt Adjustment:
+function generatePlan() {
 
-The final prompt was improved by explicitly specifying the **right-side dirt track, left-side river, forested hill, mountain ridge, setting sun, purple-magenta sky, golden-orange horizon, wide-angle perspective, and photorealistic style**.
+    if (tasks.length === 0) {
 
----
+        alert("Please add at least one task.");
 
-# IMAGE 2 – FUTURISTIC CITY SCENE
+        return;
+    }
 
-## 1. Original Image
+    const totalHours =
+        parseInt(
+        document.getElementById("hours").value
+        );
 
-<img width="800" height="413" alt="image" src="https://github.com/user-attachments/assets/1f46b256-c111-4943-93b8-40c1e9fa8540" />
+    const totalMinutes =
+        totalHours * 60;
 
----
+    const priorityValue = {
+        high: 3,
+        medium: 2,
+        low: 1
+    };
 
-## 2. Image Analysis
+    tasks.sort(
+        (a, b) =>
+        priorityValue[b.priority]
+        -
+        priorityValue[a.priority]
+    );
 
-| **Feature**                | **Observation**                                                                                                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Subject**                | A neon-lit cyberpunk city street at night featuring a retro-futuristic sports car, pedestrians, and a flying craft overhead                                               |
-| **Background**             | Night sky filled with stars, two glowing full moons, high-rise buildings, and a hovering air vehicle                                                                      |
-| **Foreground / Midground** | A dark 80s-style sports car driving on wet asphalt reflecting glowing lights; storefronts with vertical Asian-style neon signage; pedestrian silhouettes on the sidewalks |
-| **Dominant Colors**        | Magenta/neon pink, deep purple, electric cyan, indigo blue, and golden yellow accents                                                                                     |
-| **Lighting**               | Luminous neon glow from storefronts, sharp ambient night lighting, and vivid reflections on wet street pavement                                                           |
-| **Texture**                | Stylized 2D vector art, flat color shading with clean graphic lines, and smooth gradients                                                                                 |
-| **Composition**            | Street-level view framed by tall vertical neon signs on both sides, leading toward a central road and the sky above                                                       |
-| **Perspective**            | Low street-level perspective looking down an urban avenue                                                                                                                 |
-| **Mood**                   | Retro-futuristic, synthwave, atmospheric, and energetic                                                                                                                   |
-| **Style**                  | Stylized 2D digital vector illustration with a synthwave aesthetic                                                                                                        |
+    let breakTime =
+        (tasks.length - 1) * 10;
 
----
+    let availableMinutes =
+        totalMinutes - breakTime;
 
-## 3. Basic Prompt
+    let sessionLength =
+        Math.floor(
+        availableMinutes / tasks.length
+        );
 
-### Prompt 1:
+    const studyPlan =
+        document.getElementById("studyPlan");
 
-> "A futuristic cyberpunk city at night with neon signs and a car."
+    studyPlan.innerHTML = "";
 
-### Observation:
+    tasks.forEach((item, index) => {
 
-The basic prompt captures the overall futuristic city concept but does not specify the illustration style, twin moons, flying vehicle, wet street, neon reflections, pedestrians, or detailed color palette.
+        const block =
+            document.createElement("div");
 
----
+        block.className =
+            "plan-item";
 
-## 4. Refined Prompt
+        block.innerHTML =
+        `<strong>Session ${index + 1}</strong><br>
+        ${item.task}<br>
+        Duration: ${sessionLength} minutes<br>
+        Priority: ${item.priority}`;
 
-### Prompt 2:
+        studyPlan.appendChild(block);
 
-> "A neon-lit cyberpunk street at night in a 2D vector illustration style, featuring vertical Japanese neon signs, a retro sports car on a wet road reflecting magenta lights, and twin moons in a dark sky."
+        if (index < tasks.length - 1) {
 
-### Observation:
+            const breakBlock =
+                document.createElement("div");
 
-The refined prompt adds important details such as the 2D vector style, neon signage, retro sports car, wet road, reflections, and twin moons. These details make the generated image more similar to the reference.
+            breakBlock.className =
+                "plan-item";
 
----
+            breakBlock.innerHTML =
+                "<strong>Break:</strong> 10 minutes";
 
-## 5. Final Detailed Prompt
+            studyPlan.appendChild(
+                breakBlock
+            );
+        }
 
-### Prompt 3:
+    });
 
-> "A stylized 2D digital vector illustration of a retro-futuristic cyberpunk city street at night. In the center foreground, a dark retro sports car with glowing taillights drives on a wet asphalt street that reflects vibrant magenta, cyan, and purple neon lights. Framing the street, tall buildings feature illuminated shop awnings and vertical neon signs with East Asian typography in bright yellow, pink, and electric blue. On the right sidewalk, silhouettes of pedestrians stand near storefronts. In the dark indigo sky above, two glowing full moons sit amongst soft stars while a sleek hovering flying vehicle drifts between the skyscrapers. Rich high-contrast synthwave palette, sharp graphic line art, flat vector shading, immersive atmospheric night lighting."
+    generateTip();
+}
 
----
+function generateTip() {
 
-## 6. Generated Image
+    const tips = [
 
-<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/6e1c427e-0f77-40e6-b8b2-42ff2d7e1c95" />
+        "Start with your most difficult task when your concentration is highest.",
 
+        "Keep your phone away during focused study sessions.",
 
----
+        "Review key concepts for five minutes after every major study session.",
 
-## 7. Comparison of Image 2
+        "Use short breaks to walk, stretch, or drink water.",
 
-| **Parameter**  | **Original Image**          | **Generated Image**                  |
-| -------------- | --------------------------- | ------------------------------------ |
-| Main Subject   | Cyberpunk city street       | Cyberpunk city street                |
-| Sports Car     | Dark retro-futuristic car   | Similar retro sports car             |
-| Road           | Wet reflective asphalt      | Wet reflective road                  |
-| Neon Signs     | Bright vertical signage     | Bright neon signage                  |
-| Main Colors    | Pink, purple, cyan and blue | Similar synthwave colors             |
-| Moons          | Two glowing full moons      | Two glowing moons                    |
-| Flying Vehicle | Hovering craft              | Futuristic flying craft              |
-| Pedestrians    | Sidewalk silhouettes        | Pedestrian figures                   |
-| Perspective    | Low street-level view       | Similar low perspective              |
-| Art Style      | 2D vector illustration      | Stylized digital/vector illustration |
+        "Break large assignments into smaller achievable tasks."
 
-### Similarities:
+    ];
 
-* The futuristic cyberpunk theme is maintained.
-* A retro sports car is prominently positioned in the foreground.
-* Neon signs frame the urban street.
-* The wet road contains colorful reflections.
-* The twin moons and dark night sky are represented.
-* A hovering aircraft is included above the city.
-* Pedestrian silhouettes are present near the storefronts.
-* The magenta, cyan, purple, blue, and yellow color palette is maintained.
+    const randomTip =
+        tips[
+        Math.floor(
+        Math.random() * tips.length
+        )
+        ];
 
-### Differences Observed:
+    document.getElementById("tip")
+        .innerHTML =
+        "<strong>AI Productivity Tip:</strong> "
+        + randomTip;
+}
 
-* The exact architecture and arrangement of buildings may differ.
-* Neon signs and their typography may not be identical.
-* The sports car design may vary slightly.
-* The flying vehicle may have a different shape.
-* The position of pedestrians and other small objects may differ.
+</script>
 
-### Prompt Adjustment:
+</body>
+</html>
+```
 
-The final prompt was enhanced by adding details about the **retro sports car, wet asphalt, neon reflections, vertical signage, twin moons, stars, flying vehicle, pedestrians, low street-level perspective, vector illustration, and synthwave color palette**.
+# Sample Input:
 
----
+Tasks entered by the user:
 
-# OVERALL COMPARISON
+* Complete Python programming exercise – High Priority
+* Prepare Digital Electronics notes – Medium Priority
+* Complete laboratory record – High Priority
+* Revise Cloud Computing concepts – Low Priority
 
-| **Criteria**           | **Image 1 – Landscape** | **Image 2 – Cyberpunk City** |
-| ---------------------- | ----------------------- | ---------------------------- |
-| Subject Reproduction   | High                    | High                         |
-| Color Similarity       | High                    | High                         |
-| Composition Similarity | High                    | High                         |
-| Lighting Similarity    | High                    | High                         |
-| Perspective Similarity | High                    | High                         |
-| Background Similarity  | High                    | High                         |
-| Style Similarity       | High                    | High                         |
-| Overall Result         | Closely reproduced      | Closely reproduced           |
+Available study time:
 
----
+**4 Hours**
 
-# PROMPT REFINEMENT ANALYSIS
+# Expected Output:
 
-The experiment was performed using three levels of prompt complexity.
+<img width="1158" height="777" alt="image" src="https://github.com/user-attachments/assets/ad09f353-1e7a-4aa1-9991-9db8148a42ba" />
 
-### Level 1 – Basic Prompt
 
-The basic prompt described only the main subject.
+The application arranges high-priority tasks first and distributes the available study time between the selected activities.
 
-**Example:**
+Example:
 
-> "A countryside dirt road next to a river with mountains during sunset."
+| Session | Activity                             | Duration |
+| ------- | ------------------------------------ | -------- |
+| 1       | Complete Python Programming Exercise | 53 min   |
+| Break   | Short Break                          | 10 min   |
+| 2       | Complete Laboratory Record           | 53 min   |
+| Break   | Short Break                          | 10 min   |
+| 3       | Prepare Digital Electronics Notes    | 53 min   |
+| Break   | Short Break                          | 10 min   |
+| 4       | Revise Cloud Computing Concepts      | 53 min   |
 
-This generated a general representation of the desired scene.
+**Suggested Productivity Tip:**
+Keep your phone away during focused study sessions.
 
-### Level 2 – Refined Prompt
+# Personalization and Preference Adaptation:
 
-The second prompt included spatial relationships, colors, and important environmental features.
+The assistant can be improved by remembering user preferences such as:
 
-**Example:**
+* Preferred study duration
+* Frequently studied subjects
+* Preferred break duration
+* Most productive study time
+* Difficult subjects
+* Preferred learning method
 
-> "A dirt road leading through green grass on the right, a calm river on the left, and a bright sun setting behind blue mountains under a dramatic orange and purple sky."
+For example, if the user repeatedly prefers 50-minute study sessions with 10-minute breaks, future prompts can automatically include this preference.
 
-The generated output became more closely aligned with the reference image.
+# PROMPT PROGRESSION ANALYSIS:
 
-### Level 3 – Detailed Prompt
+| Prompt Type     | Information Provided                              | Output Quality    |
+| --------------- | ------------------------------------------------- | ----------------- |
+| Simple Prompt   | General study request                             | Basic             |
+| Context Prompt  | Subjects and available time                       | Personalized      |
+| Priority Prompt | Tasks, priority and time                          | More practical    |
+| Advanced Prompt | Priority, difficulty, session duration and format | Highly structured |
 
-The final prompt included:
+# Observations:
 
-* Subject placement
-* Foreground and background
-* Color palette
-* Lighting
-* Perspective
-* Texture
-* Composition
-* Atmosphere
-* Artistic style
-* Mood
+* Simple prompts produced general responses.
+* Adding specific requirements improved the usefulness of the generated output.
+* Giving priorities helped the LLM arrange important activities first.
+* Defining available time prevented unrealistic schedules.
+* Specifying the desired output format made the response easier to understand.
+* Persona-based prompting helped the LLM behave like an academic productivity assistant.
+* LLM-generated recommendations can be modified easily when user requirements change.
 
-This resulted in the closest reproduction of the reference image.
+# Advantages:
 
----
+* Reduces time spent manually creating study schedules.
+* Allows interaction using natural language.
+* Generates personalized plans.
+* Can easily adapt to changing user requirements.
+* Helps prioritize important academic activities.
+* Demonstrates practical applications of prompt engineering.
 
-# OBSERVATIONS:
+# Limitations:
 
-1. Basic prompts are sufficient for generating the general concept of an image.
-2. Adding spatial information improves the composition of the generated image.
-3. Describing specific colors helps reproduce the visual appearance of the reference.
-4. Lighting instructions strongly influence the mood and realism of the output.
-5. Specifying perspective helps control the viewpoint of the generated scene.
-6. Describing textures improves the visual details of objects and environments.
-7. Identifying the artistic style helps the AI model produce an appropriate visual treatment.
-8. Iterative prompt refinement produces better results than using a single generic prompt.
-9. Even detailed prompts may not reproduce every object in exactly the same position.
-10. The final output depends on the capabilities and interpretation of the selected image-generation model.
+* LLM responses depend strongly on the clarity of the prompt.
+* Generated schedules may require manual verification.
+* Actual reminders require integration with calendar or notification services.
+* User preference memory requires storage or database support.
+* AI recommendations should not completely replace the user's own judgment.
 
----
+# Conclusion:
 
-# ADVANTAGES:
+The experiment demonstrated the development of a prompt-based Student Study Planner using Large Language Models. Different levels of prompt design were tested, starting from simple instructions and progressing toward contextual and constraint-based prompts. The results showed that detailed prompts containing priorities, available time, and clear output requirements generated more personalized and useful responses.
 
-* Images can be generated quickly from natural-language descriptions.
-* No advanced drawing skills are required.
-* Prompts can be easily modified to change visual elements.
-* Different artistic styles can be explored.
-* Multiple versions can be generated for comparison.
-* Useful for creative design, presentations, advertisements, and concept development.
+# Result:
 
-# LIMITATIONS:
-
-* Exact reproduction of an existing image is difficult using text alone.
-* Small objects and background details may change.
-* Object positions may not exactly match the reference.
-* Generated text or symbols inside images may contain inaccuracies.
-* Different AI models may interpret the same prompt differently.
-* Several prompt iterations may be required to achieve a close match.
-
----
-
-# DELIVERABLES:
-
-The following deliverables were successfully completed as part of the experiment:
-
-1. **Original Image 1** – Sunset landscape with river, dirt road, and mountains.
-2. **Generated Image 1** – AI-generated reproduction of the sunset landscape.
-3. **Original Image 2** – Retro-futuristic cyberpunk city scene.
-4. **Generated Image 2** – AI-generated reproduction of the cyberpunk city.
-5. **Prompts Used** – Basic, refined, and final detailed prompts were documented for both images.
-6. **Comparison Report** – The original and generated images were compared based on subject, composition, colors, lighting, perspective, background, texture, and artistic style.
-
-
-### 5. Prompts Used
-
-The following prompts were used during the experiment:
-
-* Basic Prompt
-* Refined Prompt
-* Final Detailed Prompt
-
-for both selected reference images.
-
-### 6. Comparison Report
-
-The original and generated images were compared based on subject, composition, colors, lighting, perspective, background, texture, and artistic style.
-
----
-
-# RESULT:
-
-Two reference images were successfully analyzed and reproduced using text-to-image generation techniques. The generated images captured the major visual characteristics of the original images, including their subjects, composition, colors, lighting, perspective, and artistic styles.
-
-# CONCLUSION:
-
-The experiment demonstrated that detailed and well-structured prompts can be used to reproduce existing images using text-to-image generation models. Starting with a simple description and progressively adding details about object placement, colors, lighting, perspective, texture, composition, and artistic style significantly improved the generated results.
-
-The experiment also demonstrated the importance of **prompt refinement and iteration** when working with generative AI. Although exact pixel-level reproduction cannot always be achieved using text prompts alone, careful analysis and detailed descriptions can produce images that closely resemble the original references. This technique has practical applications in creative design, digital media, presentations, advertising, and visual prototyping.
+A prompt-based Student Study Planner was successfully designed and implemented. The experiment demonstrated how Large Language Models can be used to organize academic tasks, generate personalized study schedules, provide productivity suggestions, and adapt responses according to user requirements.
